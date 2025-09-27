@@ -250,11 +250,17 @@
 
 // /src/App.jsx
 
-import React from 'react';
+import React, {Suspense} from 'react';
 import { Routes, Route } from 'react-router-dom';
 import LandingPage from './components/LandingPage';
 import DrillSelection from './components/DrillSelection';
-import Scenario from './components/Scenario';
+// import Scenario from './components/Scenario';
+
+import Loading from './components/Loading'; // 2. Import your Loading component
+
+// 3. Lazy load the Scenario component
+const Scenario = React.lazy(() => import('./components/Scenario'));
+
 
 export default function App() {
   return (
@@ -267,7 +273,22 @@ export default function App() {
         <Route path="/select" element={<DrillSelection />} />
 
         {/* Route for the dynamic game scenario screen */}
-        <Route path="/scenario/:drillId" element={<Scenario />} />
+        {/* <Route path="/scenario/:drillId" element={<Scenario />} /> */}
+        {/* 4. Wrap the Scenario route with Suspense */}
+        <Route 
+          path="/scenario/:drillId" 
+          element={
+            <Suspense fallback={<Loading />}>
+              <Scenario />
+            </Suspense>
+          } 
+        />
+
+        <Route path="*" element={
+    <div className="w-full h-screen flex items-center justify-center">
+      <h1 className="text-4xl font-bold">404 - Page Not Found</h1>
+    </div>
+  } />
       </Routes>
     </div>
   );

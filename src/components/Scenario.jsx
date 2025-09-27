@@ -330,12 +330,15 @@ import HUD from './HUD';
 import CameraShake from './CameraShake';
 import { RisingWater, Rain } from './Effects';
 import { MdWhatshot, MdWaves, MdOutlineCropSquare } from 'react-icons/md';
+import { drills } from '../data/drills';
 
-const drills = [
-  { id: 'earthquake', title: 'Seismic Event', desc: '...', icon: <MdOutlineCropSquare /> },
-  { id: 'fire', title: 'Urban Inferno', desc: '...', icon: <MdWhatshot /> },
-  { id: 'flood', title: 'Flash Flood', desc: '...', icon: <MdWaves /> },
-];
+import Loading from './Loading';
+
+// const drills = [
+//   { id: 'earthquake', title: 'Seismic Event', desc: '...', icon: <MdOutlineCropSquare /> },
+//   { id: 'fire', title: 'Urban Inferno', desc: '...', icon: <MdWhatshot /> },
+//   { id: 'flood', title: 'Flash Flood', desc: '...', icon: <MdWaves /> },
+// ];
 
 const World = ({ drill }) => {
   switch (drill.id) {
@@ -392,7 +395,7 @@ export default function Scenario() {
   return (
     <div className="w-full h-screen relative bg-black">
       <Canvas shadows camera={{ fov: 75 }} onClick={() => setIsPaused(false)}>
-        <Suspense fallback={null}>
+        {/* <Suspense fallback={<Loading />}> */}
           <ambientLight intensity={drill.id === 'flood' ? 0.1 : 0.2} />
           <directionalLight position={[10, 15, 5]} intensity={1.5} castShadow />
           
@@ -420,7 +423,7 @@ export default function Scenario() {
             <Bloom intensity={0.5} luminanceThreshold={0.8} />
             <Vignette eskil={false} offset={0.1} darkness={1.1} />
           </EffectComposer>
-        </Suspense>
+        {/* </Suspense> */}
       </Canvas>
 
       <HUD
