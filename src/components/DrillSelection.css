@@ -1,0 +1,132 @@
+/* --- Main Screen & Layers --- */
+.drill-selection-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at 50% 50%, #3a1c3a 0%, #0d1a2f 70%);
+  color: white;
+}
+.background-effects-layer, .content-layer {
+  position: absolute;
+  inset: 0;
+  width: 110%;
+  height: 110%;
+  top: -5%;
+  left: -5%;
+}
+.content-layer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* --- Typography --- */
+.selection-title {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 900;
+  text-shadow: 0 0 30px rgba(255, 140, 0, 0.5);
+  letter-spacing: -1px;
+}
+.selection-subtitle {
+  font-size: 1.25rem;
+  color: #cbd5e0;
+  margin-top: -0.5rem;
+}
+
+/* --- 3D Carousel --- */
+.holo-deck {
+  margin-top: 3rem;
+  position: relative;
+  width: 80vw;
+  height: 400px;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+.holo-deck-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  margin: auto;
+  width: 320px;
+  height: 400px;
+  padding: 2rem;
+  border-radius: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(13, 26, 47, 0.6);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 140, 0, 0.2);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+.card-icon { font-size: 4rem; color: #f59e0b; }
+.card-title { font-size: 1.75rem; font-weight: 700; margin-top: 1rem; }
+.card-desc { margin-top: 0.75rem; color: #cbd5e0; }
+.launch-button {
+  margin-top: auto;
+  padding: 0.75rem 1.5rem;
+  border-radius: 50px;
+  background-color: #f59e0b;
+  color: #0d1a2f;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 0 20px #f59e0b;
+  transition: all 0.3s ease;
+}
+.launch-button:hover { background-color: #ffc400; transform: scale(1.05); }
+
+/* --- Navigation --- */
+.navigation-arrows { margin-top: 2rem; }
+.nav-arrow {
+  font-size: 2rem;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: white;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  margin: 0 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.nav-arrow:hover { background: #f59e0b; color: #0d1a2f; }
+
+/* --- Dynamic Background Effects --- */
+.fire-embers {
+  position: absolute;
+  inset: 0;
+  background-image: url('https://www.transparenttextures.com/patterns/cracks.png');
+  animation: pan-overlay 30s linear infinite, fade-in 1s ease;
+  opacity: 0.1;
+  filter: brightness(2) contrast(2);
+}
+@keyframes pan-overlay { from { background-position: 0 0; } to { background-position: -512px -512px; } }
+
+.flood-mist {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  background: linear-gradient(to top, rgba(0, 100, 150, 0.3), transparent);
+  animation: rise-mist 10s ease-out infinite alternate, fade-in 1s ease;
+}
+@keyframes rise-mist { from { height: 40%; } to { height: 60%; } }
+
+.earthquake-dust {
+  position: absolute;
+  inset: 0;
+  background-image: url('https://www.transparenttextures.com/patterns/worn-dot-net.png');
+  animation: pan-overlay 45s linear infinite, fade-in 1s ease;
+  opacity: 0.05;
+}
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }

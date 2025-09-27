@@ -1,0 +1,142 @@
+/* --- Main Feature Container --- */
+.feature-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3rem;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .feature-container {
+    flex-direction: row;
+    gap: 4rem;
+  }
+}
+
+.feature-visual,
+.feature-text {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .feature-visual,
+  .feature-text {
+    width: 50%;
+  }
+}
+
+/* --- The Pulsating Core Visual --- */
+.feature-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+}
+
+.feature-core {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.core-glow, .core-flare, .core-center {
+  position: absolute;
+  border-radius: 50%;
+}
+
+/* The outer, soft atmospheric glow */
+.core-glow {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(255, 140, 0, 0.4) 0%, transparent 70%);
+  animation: pulse 4s ease-in-out infinite;
+}
+
+/* The rotating, sharper flare effect */
+.core-flare {
+  width: 100%;
+  height: 100%;
+  background: conic-gradient(from 0deg, transparent 0 270deg, #ffc400 330deg, transparent 360deg);
+  animation: spin 8s linear infinite;
+  opacity: 0.8;
+}
+
+/* The solid, central core */
+.core-center {
+  width: 30%;
+  height: 30%;
+  background: #ff8c00;
+  box-shadow: 0 0 30px #ff8c00, 0 0 50px #ffc400;
+  border: 2px solid #fff;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.2); opacity: 1; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* --- The Illuminated Text Content --- */
+.feature-text {
+  text-align: center;
+}
+@media (min-width: 768px) {
+  .feature-text {
+    text-align: left;
+  }
+  .feature-container.md\:flex-row-reverse .feature-text {
+    text-align: right;
+  }
+}
+
+.feature-title {
+  font-size: clamp(1.75rem, 5vw, 2.25rem); /* Responsive font size */
+  font-weight: 900;
+  color: #ffffff;
+  position: relative;
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  
+  /* The fiery glow effect from the Hero section */
+  text-shadow: 0 0 20px rgba(255, 140, 0, 0.5);
+}
+
+/* The animated underline */
+.feature-title::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #ff8c00, transparent);
+  
+  /* Animate in with Framer Motion */
+  transform-origin: center;
+  transform: scaleX(0);
+  animation: reveal-underline 1s forwards;
+  animation-delay: 0.5s; /* Delay to start after the main animation */
+}
+
+.feature-container.md\:flex-row-reverse .feature-text .feature-title::after {
+  left: auto;
+  right: 0;
+}
+
+@keyframes reveal-underline {
+  to { transform: scaleX(1); }
+}
+
+.feature-desc {
+  font-size: 1.125rem;
+  color: #e2e8f0;
+  line-height: 1.7;
+}

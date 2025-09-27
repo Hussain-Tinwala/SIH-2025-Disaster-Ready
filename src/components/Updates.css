@@ -1,0 +1,72 @@
+/* --- Main Title --- */
+.updates-title {
+  text-shadow: 0 0 20px rgba(239, 68, 68, 0.5); /* drRed glow */
+}
+
+/* --- The Update Card --- */
+.update-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  
+  /* The Glassmorphism Effect */
+  background-color: rgba(13, 26, 47, 0.6);
+  backdrop-filter: blur(12px);
+  
+  /* Subtle border and glowing hover effect */
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  transition: all 0.3s ease;
+}
+
+.update-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  border-color: rgba(239, 68, 68, 0.5);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3), 0 0 20px rgba(239, 68, 68, 0.3);
+}
+
+/* --- Thematic Date Tag --- */
+.date-tag {
+  flex-shrink: 0;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  font-weight: 700;
+  color: #0d1a2f;
+  background: linear-gradient(45deg, #ef4444, #f59e0b); /* drRed to drYellow */
+  text-align: center;
+  width: 100px; /* Fixed width for alignment */
+}
+
+/* --- Text Content --- */
+.update-content {
+  flex-grow: 1;
+}
+
+.update-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 0.25rem;
+}
+
+.update-short {
+  font-size: 1rem;
+  color: #cbd5e0;
+}
+
+/* --- Interactive Hover Arrow --- */
+.read-more-arrow {
+  font-size: 2rem;
+  color: #f59e0b;
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: all 0.3s ease;
+}
+
+.update-card:hover .read-more-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}

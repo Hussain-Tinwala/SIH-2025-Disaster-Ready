@@ -1,0 +1,58 @@
+/* --- Main Title --- */
+.testimonial-title {
+  text-shadow: 0 0 20px rgba(255, 140, 0, 0.5);
+}
+
+/* --- The Testimonial Card --- */
+.testimonial-card {
+  position: relative;
+  padding: 2rem;
+  border-radius: 1rem;
+  overflow: hidden;
+  text-align: left;
+  
+  /* The Glassmorphism Effect */
+  background-color: rgba(13, 26, 47, 0.6);
+  backdrop-filter: blur(12px);
+  
+  /* Subtle border and glowing hover effect */
+  border: 1px solid rgba(255, 140, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-10px);
+  border-color: rgba(255, 140, 0, 0.5);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3), 0 0 20px rgba(255, 140, 0, 0.2);
+}
+
+/* --- Stylized Background Quote Mark --- */
+.quote-background-mark {
+  position: absolute;
+  top: -1.5rem;
+  left: 0.5rem;
+  font-size: 10rem;
+  font-weight: 900;
+  color: rgba(255, 140, 0, 0.08); /* Very low opacity */
+  z-index: 0;
+  user-select: none;
+}
+
+/* --- Typography --- */
+.quote-text {
+  position: relative;
+  z-index: 1;
+  font-size: 1.125rem;
+  line-height: 1.7;
+  font-style: italic;
+  color: #e2e8f0; /* Off-white for readability */
+}
+
+.quote-author {
+  position: relative;
+  z-index: 1;
+  margin-top: 1.5rem;
+  font-weight: 700;
+  font-style: normal;
+  color: #f59e0b; /* drYellow for the author */
+}

@@ -1,0 +1,77 @@
+/* --- Base Navbar Styles & Scroll Transition --- */
+.navbar-top {
+  background-color: transparent;
+  border-bottom: 1px solid transparent;
+}
+
+.navbar-scrolled {
+  background-color: rgba(13, 26, 47, 0.8); /* A deep, dark blue */
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid;
+  border-image-source: linear-gradient(to right, #b04a27, #ff8c00);
+  border-image-slice: 1;
+}
+
+/* --- Pulsing Logo --- */
+.logo-container {
+  width: 40px;
+  height: 40px;
+  border-radius: 0.375rem;
+  background: linear-gradient(to bottom right, #ef4444, #f59e0b); /* drRed to drYellow */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  color: #0d1a2f;
+  animation: pulse-glow 4s ease-in-out infinite;
+  box-shadow: 0 0 15px #f59e0b;
+}
+
+@keyframes pulse-glow {
+  0% { box-shadow: 0 0 15px #f59e0b; }
+  50% { box-shadow: 0 0 25px #ffc400; }
+  100% { box-shadow: 0 0 15px #f59e0b; }
+}
+
+/* --- Glowing Nav Links --- */
+.nav-link {
+  transition: all 0.3s ease;
+  padding: 4px 0;
+}
+
+.nav-link:hover {
+  color: #f59e0b; /* drYellow */
+  text-shadow: 0 0 10px #f59e0b;
+}
+
+/* --- Consistent Button Styles --- */
+.nav-button {
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.nav-button.primary {
+  background-color: #ef4444; /* drRed */
+  color: white;
+}
+.nav-button.primary:hover {
+  background-color: #f59e0b; /* drYellow */
+  box-shadow: 0 0 20px #f59e0b;
+  transform: translateY(-2px);
+}
+
+.nav-button.secondary {
+  background-color: transparent;
+  border: 1px solid #f59e0b;
+  color: #f59e0b;
+}
+.nav-button.secondary:hover {
+  background-color: #f59e0b;
+  color: #0d1a2f;
+  box-shadow: 0 0 20px #f59e0b;
+  transform: translateY(-2px);
+}
