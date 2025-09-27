@@ -143,26 +143,47 @@ import Classroom from './Classroom';
 import Office from './Office';
 import Player from './Player';
 import HUD from './HUD';
+import CameraShake from './CameraShake'; // 1. Import CameraShake
+import { RisingWater, Rain } from './Effects'; // New
+import UrbanStreet from './UrbanStreet'; // New
 
 // This component correctly manages which world to load
+// const World = ({ drill }) => {
+//   switch (drill.id) {
+//     case 'fire':
+//       return <Office />;
+//     case 'earthquake':
+//       return <Classroom />;
+//     default:
+//       return <Classroom />;
+//   }
+// };
 const World = ({ drill }) => {
   switch (drill.id) {
-    case 'fire':
-      return <Office />;
-    case 'earthquake':
-      return <Classroom />;
-    default:
-      return <Classroom />;
+    case 'fire': return <Office />;
+    case 'earthquake': return <Classroom />;
+    case 'flood': return <UrbanStreet />; // Add flood case
+    default: return <Classroom />;
   }
 };
 
 export default function Scenario({ drill, onExit }) {
   const [gameState, setGameState] = useState('intro');
+  const [isPaused, setIsPaused] = useState(true);
   const [timer, setTimer] = useState(drill.id === 'fire' ? 30 : 15); // Dynamic timer
   const [inventory, setInventory] = useState({ hasExtinguisher: false });
-  const [objective, setObjective] = useState(
-    drill.id === 'fire' ? "Find the fire extinguisher" : "GET UNDER THE TEACHER'S DESK!"
-  );
+  // const [objective, setObjective] = useState(
+  //   drill.id === 'fire' ? "Find the fire extinguisher" : "GET UNDER THE TEACHER'S DESK!"
+  // );
+  // AFTER (Correct)
+const [objective, setObjective] = useState(
+  drill.id === 'fire' 
+    ? "Find the fire extinguisher" 
+    : drill.id === 'flood'
+      ? "Reach the high ground!"
+      : "GET UNDER THE TEACHER'S DESK!"
+);
+  const [waterLevel, setWaterLevel] = useState(null); // New state for water
 
   // Main Game Loop Logic
   useEffect(() => {
@@ -198,6 +219,9 @@ export default function Scenario({ drill, onExit }) {
             shadow-mapSize-width={2048}
             shadow-mapSize-height={2048}
           />
+
+          {/* NEW: Use isPaused to conditionally render controls */}
+          {gameState === 'playing' && !isPaused && <PointerLockControls />}
           
           {/* --- CORRECTED SECTION --- */}
           <Physics gravity={[0, -30, 0]}>
@@ -207,13 +231,28 @@ export default function Scenario({ drill, onExit }) {
             {/* 2. Now correctly renders the Player with all the new props */}
             {gameState === 'playing' && (
               <Player
-                onReachSafeZone={() => drill.id === 'earthquake' && setGameState('success')}
+                // onReachSafeZone={() => drill.id === 'earthquake' && setGameState('success')}
+                onReachSafeZone={() => (drill.id === 'earthquake' || drill.id === 'flood') && setGameState('success')}
+                onFail={() => setGameState('fail')}
+                waterLevel={waterLevel}
                 setInventory={setInventory}
                 inventory={inventory}
                 onExtinguishFire={() => drill.id === 'fire' && setGameState('success')}
               />
             )}
           </Physics>
+          
+          {/* 2. Conditionally render the shake effect */}
+          {gameState === 'playing' && drill.id === 'earthquake' && <CameraShake />}
+          {drill.id === 'flood' && <Rain />}
+          {drill.id === 'flood' && <RisingWater gameState={gameState} onWaterLevelChange={setWaterLevel} />}
+
+          {gameState === 'playing' && <PointerLockControls />}
+          <EffectComposer>
+            <Bloom intensity={0.5} luminanceThreshold={0.8} />
+            <Vignette eskil={false} offset={0.1} darkness={1.1} />
+          </EffectComposer>
+
           {/* --- END CORRECTED SECTION --- */}
 
           {gameState === 'playing' && <PointerLockControls />}
@@ -227,6 +266,7 @@ export default function Scenario({ drill, onExit }) {
 
       <HUD
         gameState={gameState}
+        isPaused={isPaused} // NEW: Pass state to HUD
         timer={timer}
         onExit={onExit}
         inventory={inventory}
