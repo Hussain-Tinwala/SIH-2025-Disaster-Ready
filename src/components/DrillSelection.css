@@ -130,3 +130,58 @@
   opacity: 0.05;
 }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+
+
+/* ... (all previous styles like .drill-selection-screen, .selection-title, etc., are the same) ... */
+
+/* --- 3D Carousel --- */
+.holo-deck {
+  margin-top: 3rem;
+  position: relative;
+  width: 80vw;
+  height: 400px;
+  perspective: 1200px;
+  transform-style: preserve-d; /* Ensures children maintain 3D position */
+}
+
+.holo-deck-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  margin: auto;
+  width: 320px;
+  height: 400px;
+  background-color: rgba(13, 26, 47, 0.6);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 140, 0, 0.2);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  border-radius: 1rem;
+  transform-style: preserve-3d; /* Fix for child element positioning */
+}
+
+.card-content {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  /* THE FIX for Blurry Text */
+  transition: opacity 0.5s ease, filter 0.5s ease;
+}
+
+/* De-emphasize the side cards to fix blur and create focus */
+.holo-deck-card:not(.active) .card-content {
+  opacity: 0.4;
+  filter: blur(2px);
+  transform: translateZ(0); /* Promotes GPU rendering to fix blur */
+}
+
+.holo-deck-card.active .card-content {
+  opacity: 1;
+  filter: blur(0);
+}
+
+/* ... (rest of the styles for .card-icon, .card-title, .launch-button, .nav-arrow, and background effects are the same) ... */
